@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第五讲｜气相色谱检测器 & 气相色谱方法学应用实例（无压缩完整版）</title>
+  <style>
+    :root{
+      --text:#111;
+      --muted:#444;
+      --line:#e8e8e8;
+      --note:#f3f3f3;
+      --eq:#fafafa;
+    }
+    body{
+      margin:0;
+      background:#fff;
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+      line-height:1.65;
+      font-size:16px;
+    }
+    /* 居中 + 右移39px */
+    .page{
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      left: 39px;
+      padding: 26px 34px 52px;
+      box-sizing: border-box;
+    }
+    h1{
+      margin:0 0 10px 0;
+      font-size:24px;
+      line-height:1.25;
+      border-bottom:2px solid var(--line);
+      padding-bottom:10px;
+    }
+    .note{
+      background:var(--note);
+      border-left:4px solid #cfcfcf;
+      padding:10px 12px;
+      margin:12px 0 16px;
+      color:var(--muted);
+    }
+    .note .p{ margin:4px 0; }
+
+    /* 层级（严格：一→（1）→①→a.→-） */
+    .l1{ margin-top:18px; padding-top:10px; border-top:1px solid var(--line); font-weight:800; font-size:18px; }
+    .l2{ margin-top:10px; margin-left: 1.5em; font-weight:800; }
+    .l3{ margin-top:4px;  margin-left: 3.2em; }
+    .l4{ margin-top:4px;  margin-left: 4.9em; }
+    .l5{ margin-top:4px;  margin-left: 6.6em; }
+
+    .eq{
+      margin:8px 0;
+      margin-left: 4.9em;
+      padding:10px 12px;
+      background:var(--eq);
+      border:1px solid var(--line);
+      border-radius:6px;
+      overflow:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+    }
+    .small{ color:var(--muted); }
+
+    table{
+      border-collapse:collapse;
+      margin:10px 0 12px 3.2em;
+      font-size:14px;
+      width: calc(100% - 3.2em);
+    }
+    caption{
+      caption-side:top;
+      text-align:left;
+      font-weight:700;
+      margin-bottom:6px;
+      color:var(--muted);
+    }
+    th,td{
+      border:1px solid #cfcfcf;
+      padding:6px 8px;
+      vertical-align:top;
+      text-align:left;
+    }
+    th{ background:#fafafa; }
+
+    .hr{ height:1px; background:var(--line); margin:14px 0; }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <h1>第五讲｜气相色谱检测器 & 气相色谱方法学应用实例（无压缩完整版）</h1>
+
+    <div class="note">
+      <div class="p">仅依据你发来的第五讲文字内容整理；排序等级：<strong>一、二、三…… →（1）（2）（3）…… →①②③…… →a. b. c. →-</strong>。</div>
+      <div class="p">选择题选项本身已有A/B/C/D，不再额外加序号；个别原文连写处做必要断行排版（不改题意）。</div>
+    </div>
+
+    <!-- 一、必背结论句 -->
+    <div class="l1">一、必背结论句</div>
+
+    <div class="l2">（1）FID（氢火焰离子化检测器）</div>
+    <div class="l3">① 结构：离子室，石英喷嘴、发射极、收集极。</div>
+    <div class="l3">② 工作过程：有机物在火焰中电离形成离子流，根据离子流大小定量分析。</div>
+    <div class="l3">③ ★FID特点（药物GC分析中应用最广泛）：</div>
+    <div class="l4">a. <strong>非通用型</strong>：organic samples and must be combustible。</div>
+    <div class="l4">b. <strong>破坏型</strong>：components can not be collected after detection。</div>
+    <div class="l4">c. 灵敏度很高（毛细管GC多用FID）：2×10<sup>-12</sup> g/s（~5 pg carbon/s）。</div>
+    <div class="l4">d. 线性范围较宽：10<sup>7~8</sup>。</div>
+    <div class="l4">e. 需要尾吹气装置。</div>
+    <div class="l3">④ 质量型检测器：进样量一定时 h ∝ (dW/dt) ∝ F，A与F无关；用h定量时需保持载气流速稳定。</div>
+    <div class="l3">⑤ 影响FID灵敏度因素（课件给比值）：</div>
+    <div class="l4">a. N<sub>2</sub>:H<sub>2</sub> = 1:1 ~ 1:1.5。</div>
+    <div class="l4">b. H<sub>2</sub>:Air = 1:10（空气流速越大，灵敏度越大）。</div>
+    <div class="l3">⑥ 响应范围：对大多数含碳有机物有响应；特例：羰基或羧基中的碳无响应（CO、CO<sub>2</sub>、HCHO、HCOOH等）。</div>
+
+    <div class="l2">（2）ECD（电子捕获检测器）</div>
+    <div class="l3">① 主要对含较大电负性原子的化合物响应；对卤素基、醌基、硝基等分子具有极高选择性和灵敏度。</div>
+    <div class="l3">② 特别适合环境样品中卤代农药和多氯联苯等微量污染物分析。</div>
+    <div class="l3">③ 课件举例：ECD适合中药材中残留农药分析；并提到《中国药典》通则0212禁用农药管控。</div>
+
+    <div class="l2">（3）FPD（火焰光度检测器）（了解）</div>
+    <div class="l3">① 对含S、P化合物具有高选择性和高灵敏度（硫磷检测器）。</div>
+    <div class="l3">② 应用：SO<sub>2</sub>、H<sub>2</sub>S、石油精馏物、有机硫、有机磷农药残留分析等。</div>
+
+    <div class="l2">（4）几种GC检测器性能比较（课件表）</div>
+    <table>
+      <caption>常用气相色谱检测器的性能</caption>
+      <tr><th></th><th>TCD</th><th>FID</th><th>ECD</th><th>FPD</th></tr>
+      <tr><td>类型</td><td>浓度</td><td>质量</td><td>浓度</td><td>质量</td></tr>
+      <tr><td>适用范围</td><td>各类气相物质</td><td>含碳有机物</td><td>含电负性物质</td><td>含S、P有机物</td></tr>
+      <tr><td>通用性/选择性</td><td>通用型</td><td>有机物通用</td><td>选择型</td><td>选择型</td></tr>
+      <tr><td>灵敏度S</td><td>10 mV·cm/g</td><td>10<sup>-2</sup> mV·s/g</td><td>800 A·mL/g</td><td>400 mV·s/g</td></tr>
+      <tr><td>检测限DL</td><td>2×10<sup>-9</sup> g/mL</td><td>10<sup>-12</sup> g/s</td><td>10<sup>-14</sup> g/mL</td><td>10<sup>-11</sup>(S)~10<sup>-12</sup>(P)</td></tr>
+      <tr><td>最小检测浓度</td><td>100 ng/g</td><td>1 ng/g</td><td>0.1 ng/g</td><td>10 ng/g</td></tr>
+      <tr><td>线性范围</td><td>10<sup>4</sup></td><td>10<sup>7</sup></td><td>10<sup>2</sup>~10<sup>4</sup></td><td>10<sup>2</sup>(S), 10<sup>2</sup>~10<sup>3</sup>(P)</td></tr>
+    </table>
+
+    <div class="l2">（5）气相色谱定性分析（3种方法）</div>
+    <div class="l3">① 方法1（最常用）：相同条件下，试样中某峰保留时间与标样中某峰重合，则可初步确定试样中含有该物质。</div>
+    <div class="l3">② 方法2（组分多或保留时间不稳定）：试样中加入标准物，看：</div>
+    <div class="l4">a. 有无新峰增加？</div>
+    <div class="l4">b. 现有峰有无增大？</div>
+    <div class="l3">③ 方法3：双柱或多柱定性，克服在一根柱上不同物质可能出现相同/相近保留时间的情况。</div>
+
+    <div class="l2">（6）GC仪器实验条件设计的选择（方法学核心）</div>
+    <div class="l3">① 依据：基本色谱分离方程式及范氏理论。</div>
+    <div class="l3">② 柱长的选择（基本方法）：选择一根极性适宜、任意长度色谱柱，测两组分分离度，并用关系式推算；R应不小于1.5。</div>
+    <div class="l3">③ 柱温的选择：</div>
+    <div class="l4">a. 在使最难分离组分有尽可能好分离前提下，采取适当低柱温，以保留时间适宜、峰形不拖尾为度。</div>
+    <div class="l4">b. 柱温不能高于固定液最高使用温度，否则固定液挥发流失，不利分离。</div>
+    <div class="l3">④ 载气及其流速的选择：总原则为尽量接近范氏方程的最佳流速。</div>
+    <div class="l4">a. 填充柱：分子扩散项占主导，选分子量大的气体如N<sub>2</sub>、Ar。</div>
+    <div class="l4">b. 毛细管柱：传质阻力项占主导，选分子量小的气体如H<sub>2</sub>、He。</div>
+    <div class="l3">⑤ 进样量的选择：最大允许进样量控制在使半峰宽基本不变、峰高与进样量成线性关系。</div>
+    <div class="l3">⑥ 气化温度的选择：比柱温高10~50 ℃。</div>
+
+    <div class="hr"></div>
+
+    <!-- 二、必背对比点 -->
+    <div class="l1">二、必背对比点</div>
+
+    <div class="l2">（1）FID vs ECD vs FPD（按适用对象）</div>
+    <div class="l3">① FID：适合含碳有机物；破坏型；灵敏度高；线性范围宽；需尾吹。</div>
+    <div class="l3">② ECD：适合含电负性基团（卤素基/醌基/硝基等）；卤代农药、PCB等微量分析。</div>
+    <div class="l3">③ FPD：适合含S、P有机物（硫磷检测器）。</div>
+
+    <div class="l2">（2）定性方法1 vs 方法2 vs 方法3</div>
+    <div class="l3">① 方法1：t<sub>R</sub>与标样对照（最常用）。</div>
+    <div class="l3">② 方法2：加标看新峰/峰增大。</div>
+    <div class="l3">③ 方法3：双柱/多柱定性（防同/近t<sub>R</sub>）。</div>
+
+    <div class="l2">（3）恒温 vs 程序升温（本讲强调）</div>
+    <div class="l3">① 恒定柱温难以分析：</div>
+    <div class="l4">a. 组分碳数增加，保留时间几何级数增长。</div>
+    <div class="l4">b. 峰宽增加、峰高下降，后出峰难检测。</div>
+    <div class="l3">② 程序升温：柱温随时间由低到高线性/非线性变化，以最短时间获得最佳分离（一次分析、多个柱温）。</div>
+
+    <div class="l2">（4）填充柱 vs 毛细管柱：载气选择方向（按课件）</div>
+    <div class="l3">① 填充柱：分子扩散项主导 → N<sub>2</sub>/Ar。</div>
+    <div class="l3">② 毛细管柱：传质阻力项主导 → H<sub>2</sub>/He。</div>
+
+    <div class="hr"></div>
+
+    <!-- 三、必背公式 -->
+    <div class="l1">三、必背公式</div>
+
+    <div class="l2">（1）柱长的选择关系式（课件给式）</div>
+    <div class="eq">(R<sub>1</sub>/R<sub>2</sub>)<sup>2</sup> = n<sub>1</sub>/n<sub>2</sub> = L<sub>1</sub>/L<sub>2</sub></div>
+
+    <div class="l2">（2）FID（质量型）与流速F关系（课件句）</div>
+    <div class="eq">h ∝ (dW/dt) ∝ F；A 与 F 无关</div>
+
+    <div class="l2">（3）FID气体流速配比（课件给式）</div>
+    <div class="eq">N<sub>2</sub> : H<sub>2</sub> = 1 : 1 ~ 1 : 1.5</div>
+    <div class="eq">H<sub>2</sub> : Air = 1 : 10</div>
+
+    <div class="hr"></div>
+
+    <!-- 四、可直接默写的简答题答案 -->
+    <div class="l1">四、可直接默写的简答题答案</div>
+
+    <div class="l2">（1）简述FID的工作过程与主要特点（药物GC最常用）</div>
+    <div class="l3">① 有机物在氢火焰中电离形成离子流，按离子流大小定量分析。</div>
+    <div class="l3">② 特点：非通用型（可燃有机物）；破坏型；灵敏度2×10<sup>-12</sup> g/s；线性范围10<sup>7~8</sup>；毛细管GC常用；需要尾吹装置。</div>
+    <div class="l3">③ 质量型特征：h与流速F成正比，峰面积A与F无关（课件句）。</div>
+
+    <div class="l2">（2）简述ECD的选择性与典型应用</div>
+    <div class="l3">① 对含电负性原子/基团化合物（卤素基、醌基、硝基等）高选择性高灵敏度。</div>
+    <div class="l3">② 应用于环境样品中卤代农药、多氯联苯等微量污染物分析；课件举例中药材残留农药分析。</div>
+
+    <div class="l2">（3）写出气相色谱定性分析的三种方法</div>
+    <div class="l3">① 方法1：同条件t<sub>R</sub>与标样重合对照（最常用）。</div>
+    <div class="l3">② 方法2：加标看新峰/原峰增大。</div>
+    <div class="l3">③ 方法3：双柱或多柱定性。</div>
+
+    <div class="l2">（4）GC实验条件如何设计？至少写出5个关键条件及选择原则（按课件）</div>
+    <div class="l3">① 柱长：测分离度并用(R<sub>1</sub>/R<sub>2</sub>)<sup>2</sup>=L<sub>1</sub>/L<sub>2</sub>推算；R≥1.5。</div>
+    <div class="l3">② 柱温：保证最难分离组分分离前提下尽量低；保留时间适宜、峰形不拖尾；且不高于固定液最高使用温度。</div>
+    <div class="l3">③ 载气及流速：尽量接近最佳流速；填充柱偏N<sub>2</sub>/Ar；毛细管柱偏H<sub>2</sub>/He。</div>
+    <div class="l3">④ 进样量：半峰宽基本不变且峰高与进样量线性。</div>
+    <div class="l3">⑤ 气化温度：比柱温高10~50 ℃。</div>
+
+    <div class="hr"></div>
+
+    <!-- 五、练习题原题 -->
+    <div class="l1">五、PPT题型示例/练习题原题（不附答案）</div>
+
+    <div class="l2">（1）单选题 1分：气相色谱的通用型检测器为</div>
+    <div class="l3">A 氮磷检测器</div>
+    <div class="l3">B 电子捕获检测器</div>
+    <div class="l3">C 热导池检测器</div>
+    <div class="l3">D 火焰光度检测器</div>
+
+    <div class="l2">（2）单选题 1分：用气相色谱的FID检测器对某组分进行分析时，如果载气流速变为原来的1/2，则该组分的峰面积A</div>
+    <div class="l3">A 变为原来的1/2</div>
+    <div class="l3">B 变为原来的1/4</div>
+    <div class="l3">C 变为原来的2倍</div>
+    <div class="l3">D 保持不变</div>
+
+    <div class="l2">（3）单选题 1分：在气液色谱中，色谱柱的使用上限温度取决于</div>
+    <div class="l3">A 样品中沸点最高组分的沸点</div>
+    <div class="l3">B 样品中各组分的平均沸点</div>
+    <div class="l3">C 固定液的最高使用温度</div>
+    <div class="l3">D 固定液的沸点</div>
+
+    <div class="l2">（4）多选题 1分：在GLC中，通过改变下列条件中的哪些，可以改变两个物质的分离度？</div>
+    <div class="l3">A 增加柱长</div>
+    <div class="l3">B 改变检测器类型</div>
+    <div class="l3">C 改变固定液</div>
+    <div class="l3">D 改变柱温</div>
+    <div class="l3">E 改变溶剂</div>
+
+    <div class="hr"></div>
+
+    <!-- 六、方法学/应用实例（无压缩原版） -->
+    <div class="l1">六、方法学/应用实例（无压缩版）</div>
+
+    <div class="l2">（1）气相色谱新技术简介</div>
+    <div class="l3">① 程序升温气相色谱法：适用于复杂药物组分（如挥发油）；药物及制剂中残留有机溶剂分析。</div>
+    <div class="l3">② GC-MS：适用于未知组分分析。</div>
+
+    <div class="l2">（2）ICH指导原则（新药申报国际技术要求）</div>
+    <div class="l3">① Q2B：分析方法的论证。</div>
+    <div class="l3">② Q3A：新原料药中的杂质。</div>
+    <div class="l3">③ Q3B：新制剂中的杂质。</div>
+    <div class="l3">④ Q3C：残留溶剂的指导原则。</div>
+
+    <div class="l2">（3）残留溶剂：分类与限度（课件表）</div>
+
+    <div class="l3">① 第一类：剧毒致癌溶剂（2~10 ppm）</div>
+    <table>
+      <caption>第一类（课件表）</caption>
+      <tr><th>苯</th><th>四氯化碳</th><th>1,2—二氯乙烷</th><th>1,1—二氯乙烷</th></tr>
+      <tr><td>2 ppm</td><td>4 ppm</td><td>5 ppm</td><td>8 ppm</td></tr>
+    </table>
+
+    <div class="l3">② 第二类：非剧毒有致癌性溶剂（50~3000 ppm）例如</div>
+    <table>
+      <caption>第二类（课件表）</caption>
+      <tr><th>氯仿</th><th>乙腈</th><th>甲苯</th><th>对二甲苯</th><th>甲醇</th></tr>
+      <tr><td>60 ppm</td><td>410 ppm</td><td>890 ppm</td><td>2170 ppm</td><td>3000 ppm</td></tr>
+    </table>
+
+    <div class="l3">③ 第三类：低毒溶剂（3000~5000 ppm）（甲酸、乙酸、乙醚、丙酮、乙酸乙酯、乙醇等）</div>
+
+    <div class="l3">④ 阈值表（课件表：每日最大剂量/报告限/鉴定限/论证限）</div>
+    <table>
+      <caption>阈值表（课件表）</caption>
+      <tr>
+        <th>每日最大剂量</th>
+        <th>报告限 (Reporting Threshold)</th>
+        <th>鉴定限 (Identification Threshold)</th>
+        <th>论证限 (Qualification Threshold)</th>
+      </tr>
+      <tr>
+        <td>≤2 g/day</td>
+        <td>0.05%</td>
+        <td>每日摄入量0.10%或1.0毫克(取低值)</td>
+        <td>每日摄入量0.15%或1.0毫克(取低值)</td>
+      </tr>
+      <tr>
+        <td>≥2 g/day</td>
+        <td>0.03%</td>
+        <td>0.05%</td>
+        <td>0.05%</td>
+      </tr>
+    </table>
+    <div class="l3 small">注：课件脚注含“更高报告限需理由”“毒性特别高适用更低报告限”等，原文已给出。</div>
+
+    <div class="l2">（4）程序升温气相色谱法（Temperature programming）</div>
+    <div class="l3">① 适用：沸点范围很宽混合物；药物中多种残留有机溶媒；天然药物成分。</div>
+    <div class="l3">② 恒定柱温难以分析（课件列点）：</div>
+    <div class="l4">a. 组分碳数增加，保留时间几何级数增长。</div>
+    <div class="l4">b. 峰宽增加、峰高下降，后出峰难检测。</div>
+    <div class="l3">③ 定义：在一个分析周期内柱温随时间由低温向高温作线性或非线性变化，以达到用最短时间获得最佳分离的目的。</div>
+    <div class="l3">④ 温度程序—柱温变化方式（三部分）：</div>
+    <div class="l4">a. 初始温度和保持时间</div>
+    <div class="l4">b. 升温速率（°C/min）</div>
+    <div class="l4">c. 终止温度和保持时间</div>
+    <div class="l3">⑤ 程序升温分离原理（课件标题句）：一次分析、多个柱温。</div>
+
+    <div class="l2">（5）实例：银杏叶提取物中16种有机残留溶剂同时分析方法开发（程序升温）</div>
+    <div class="l3">① 过程环节（课件列点）：脱脂脱色阶段、有效成分提取阶段、液液萃取与富集阶段、大孔树脂纯化阶段、结晶与精制阶段（均可能引入有机残留溶剂）。</div>
+    <div class="l3">② 16种溶剂（课件列举）：甲醇、乙醇、乙醚、丙酮、异丙醇、二氯甲烷、氯仿、乙酸乙酯、四氢呋喃、苯、正丁醇、三氯乙烯、二氧六环、异戊醇、吡啶、甲苯。</div>
+    <div class="l3">③ 恒温150℃难以分离 → 建立程序升温法。</div>
+    <div class="l3">④ 建立程序升温法基本思路（课件文字点）：</div>
+    <div class="l4">a. 初分离后确定保留次序及分组；测16种溶剂t<sub>R</sub>并分组。</div>
+    <div class="l4">b. 初始温度和保持时间：起始柱温33℃保持5 min。</div>
+    <div class="l4">c. 最终温度和保持时间：最终柱温260℃保持20 min。</div>
+    <div class="l4">d. 升温阶数和速率：在起始柱温与最终柱温之间实验，确定阶数与速率。</div>
+    <div class="l3">⑤ 二阶程序升温（课件给出）：</div>
+    <div class="l4">a. 33℃，保持5 min；</div>
+    <div class="l4">b. 以5℃/min升至80℃，保持5 min；</div>
+    <div class="l4">c. 再以35℃/min升至260℃，保持20 min。</div>
+    <div class="l3">⑥ 结论：采用二阶程序升温后分离情况大为改善。</div>
+    <div class="l3 small">注：课件中有“分组表”截图文本存在明显OCR错位风险（如溶剂名对应编号），此处不自行纠正。</div>
+
+    <div class="l2">（6）GC法应用实例-2：违禁品检测（塑化剂）</div>
+    <div class="l3">① 塑化剂（Plasticizer）：邻苯二甲酸酯类化合物；DEHP为最大宗（占产量四分之三），其次DBP。</div>
+    <div class="l3">② 危害（课件列点）：</div>
+    <div class="l4">a. 伤害人类基因（干扰内分泌，长期可透过基因遗传）。</div>
+    <div class="l4">b. 降低生殖能力（危害男性生殖能力、促使女性性早熟、儿童性别错乱）。</div>
+    <div class="l4">c. 增大心血管疾病风险（对心脏和肾脏毒害）。</div>
+    <div class="l4">d. 长期大量摄取导致肝癌（危害免疫/消化系统）。</div>
+    <div class="l3">③ 事件描述（课件给出）：2011年台湾起云剂加入塑化剂DEHP事件等。</div>
+    <div class="l3">④ 标准（课件给出）：GB/T 21911-2008《食品中邻苯二甲酸酯的测定》：液-液萃取→SPE+GPC净化→GC-MS检测；要求检查10多种邻苯二甲酸酯类塑化剂。</div>
+
+    <div class="l3">⑤ 制样（课件给出，两类样品）：</div>
+    <div class="l4">a. 不含油脂样品：</div>
+    <div class="l5">- 量取混合均匀液体试样5.0 mL（含CO<sub>2</sub>试样需先除去CO<sub>2</sub>），加入正己烷2.0 mL；</div>
+    <div class="l5">- 或称取混合均匀固体/半固体试样5.0 g，加适量水振荡30 min，摇匀，静置过滤，取滤液25.0 mL，加入正己烷5.0 mL；</div>
+    <div class="l5">- 振荡1 min，静置分层（必要时盐析或4000 r/min离心5 min），取上层清液进行GC-MS分析。</div>
+
+    <div class="l4">b. 含油脂试样：</div>
+    <div class="l5">- 称取混合均匀纯油脂试样0.50 g（精确至0.1 mg）；</div>
+    <div class="l5">- 用乙酸乙酯:环己烷（1:1）定容至10.0 mL，涡旋混合2 min；</div>
+    <div class="l5">- 0.45 μm滤膜过滤；滤液经凝胶渗透色谱装置净化；收集流出液，减压浓缩至2.0 mL；进行GC-MS分析。</div>
+
+    <div class="l3">⑥ 怎样规划色谱系统？（课件问答式）</div>
+    <div class="l4">a. 多成分分析/违禁品微量分析：毛细柱；氢气或氦气。</div>
+    <div class="l4">b. 固定相：芳基为主要基团 → 含苯基固定相（5%~25% Benzyl-）。</div>
+    <div class="l4">c. 检测器：有机物含碳量高且几乎不含电负性基团 → 首选FID；ECD无信号；TCD不与毛细管柱联用。</div>
+
+    <div class="l3">⑦ 塑化剂检测条件（课件给出）</div>
+    <div class="l4">a. 色谱柱：HP-5石英毛细管柱[30 m×0.25 mm（内径）×0.25 μm]或相当型号。</div>
+    <div class="l4">b. 进样口温度：250℃。</div>
+    <div class="l4">c. 升温程序：初始柱温60℃保持1 min；20℃/min升至220℃保持1 min；5℃/min升至280℃保持4 min。</div>
+    <div class="l4">d. 载气：氦气（99.999%），流速1 mL/min。</div>
+    <div class="l4">e. 进样量：1 μL。</div>
+    <div class="l4">f. 检测器：FID。</div>
+
+    <div class="l2">（7）气相色谱法应用实例分析-3：麻醉抢劫案件与体内药物分析</div>
+    <div class="l3">① 课件结论：气相色谱分析结果是医学及法医学鉴定、治疗的重要依据。</div>
+    <div class="l3">② 案件难点（课件列点）：精神药物作用隐蔽、极低药量可致高成功率、检测困难；毒性大后果不可逆；侦破难度高、代谢快证据易灭失，取证要求高。</div>
+    <div class="l3">③ 迫切需要：快速定性及定量分析。</div>
+
+    <div class="l3">④ 常见麻醉物类型（课件列点）：</div>
+    <div class="l4">a. 苯二氮卓类：如三唑仑、阿普唑仑、咪达唑仑、硝基安定等（需检测血尿中微量残留）。</div>
+    <div class="l4">b. 巴比妥类衍生物：如速可眠等。</div>
+    <div class="l4">c. 新型合成物质：如依托咪酯、“笑气”等（需结合质谱联用区分代谢产物）。</div>
+
+    <div class="l3">⑤ 例题：测定人血浆中四种镇静药物含量（安定、氯巴占、咪达唑仑、硝基安定）。</div>
+    <div class="l3">⑥ 首先确定研究核心内容（课件分点）：</div>
+    <div class="l4">a. 研究目的：Content Determination（含量测定）。</div>
+    <div class="l4">b. Not identification（鉴别）；Not limit test（限量检查）。</div>
+    <div class="l4">c. 待分析物结构：Four benzodiazepines（diazepam/clobazam/midazolam/nitrazepam）。</div>
+    <div class="l4">d. 样品源：human plasma（极其复杂）。</div>
+    <div class="l4">e. 待分析物状态：游离。</div>
+
+    <div class="l3">⑦ 样品前处理（课件强调）：</div>
+    <div class="l4">a. 不能直接进样（会损坏色谱柱）。</div>
+    <div class="l4">b. 必须净化：SPE（solid phase extraction）固相萃取。</div>
+    <div class="l4">c. 蛋白沉淀会引起样品稀释、浓度降低。</div>
+    <div class="l4">d. SPE柱作用：吸附样品中可能损坏色谱柱的高极性、大分子成分；洗脱可用乙酸乙酯（课件句）。</div>
+
+    <div class="l3">⑧ 规划色谱系统（课件问答式）：</div>
+    <div class="l4">a. 填充柱 or 毛细柱？——体内药物分析/微量分析：毛细柱。</div>
+    <div class="l4">b. 固定相：芳基为主要基团 → Benzyl- stationary phase（5%~25% Benzyl-）。</div>
+    <div class="l4">c. 柱温设计：恒温 or 程序升温？——待分析物极性与分子大小差别较大 → 程序升温。</div>
+    <div class="l5">- Ini 110℃（hold 4 min）；Rate 20℃/min to 300℃；Final hold time 5 min。</div>
+    <div class="l4">d. 载气选择：毛细管柱用He或H<sub>2</sub>（减小C项、提高柱效）。</div>
+    <div class="l4">e. 检测器选择（必须根据结构）：高含碳FID可；含氮NPD可；含卤素ECD可；微量分析；TCD不可（课件句：TCD is NOT acceptable）。</div>
+
+    <div class="l3">⑨ “One of the best GC conditions”表（课件给出）：仪器Carlo Erba 5300 HRGC；柱/预柱/retention gap等；柱温110℃(4 min)→20℃/min至300℃(hold 5 min)；载气He（45 kPa）；进样Six-port HPLC-valve；检测NPD。</div>
+
+    <div class="l3">⑩ 方法学验证（课件英文）：</div>
+    <div class="l4">a. Detection Limit：0.5–2 ng/mL（S/N=3）。</div>
+    <div class="l4">b. Linearity Range：5–5000 ng/mL（r&gt;0.98）。</div>
+    <div class="l4">c. Recovery：85%。</div>
+    <div class="l4">d. Repeatability：&lt; 8% RSD。</div>
+
+    <div class="l3">⑪ 判定示例（课件文字）：根据保留时间比中3号峰，确定咪达唑仑中毒；血药浓度2.5 μg/mL。</div>
+
+  </div>
+</body>
+</html>
